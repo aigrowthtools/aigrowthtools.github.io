@@ -1,5 +1,5 @@
 ---
-title: "Canva vs Adobe Express 2026: Free Plans, AI Tools and Design Features"
+title: "Canva vs Adobe Express 2026: Free vs Paid"
 date: 2026-06-14
 categories: [Comparisons, AI Tools]
 tags: [canva, adobe-express, graphic-design, ai-tools, comparison, content-creation, blogging]
