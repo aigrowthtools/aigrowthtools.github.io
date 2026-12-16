@@ -59,31 +59,9 @@ If you believe content on our website infringes your copyright, please refer to 
 
 ## Send Us a Message ✉️
 
-To help us respond quickly and accurately, please fill out the form below. The more detail you provide, the faster we can help you.
+To help us respond quickly and accurately, please use the email link below. The more detail you provide, the faster we can help you.
 
-<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-  <div style="margin-bottom: 15px;">
-    <label for="name" style="display:block; margin-bottom: 5px; font-weight: bold;">Your Name</label>
-    <input type="text" id="name" name="name" required placeholder="e.g. Rahul Sharma" style="width: 100%; padding: 12px; border: 1px solid #555; border-radius: 6px; background: transparent; color: inherit; font-family: inherit;">
-  </div>
-  
-  <div style="margin-bottom: 15px;">
-    <label for="email" style="display:block; margin-bottom: 5px; font-weight: bold;">Email Address</label>
-    <input type="email" id="email" name="_replyto" required placeholder="your@email.com" style="width: 100%; padding: 12px; border: 1px solid #555; border-radius: 6px; background: transparent; color: inherit; font-family: inherit;">
-  </div>
-
-  <div style="margin-bottom: 15px;">
-    <label for="subject" style="display:block; margin-bottom: 5px; font-weight: bold;">Subject</label>
-    <input type="text" id="subject" name="subject" placeholder="What is this regarding?" style="width: 100%; padding: 12px; border: 1px solid #555; border-radius: 6px; background: transparent; color: inherit; font-family: inherit;">
-  </div>
-
-  <div style="margin-bottom: 20px;">
-    <label for="message" style="display:block; margin-bottom: 5px; font-weight: bold;">Your Message</label>
-    <textarea id="message" name="message" rows="5" required placeholder="Describe your question, request, or feedback in detail..." style="width: 100%; padding: 12px; border: 1px solid #555; border-radius: 6px; background: transparent; color: inherit; font-family: inherit; resize: vertical;"></textarea>
-  </div>
-
-  <button type="submit" style="padding: 12px 24px; background-color: #2ea44f; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer;">Send Message</button>
-</form>
+[Send us an email](mailto:aitoolgrowth@gmail.com?subject=AI%20Tool%20Growth%20inquiry) with your question, the relevant article URL, and any details that will help us respond.
 
 ---
 
