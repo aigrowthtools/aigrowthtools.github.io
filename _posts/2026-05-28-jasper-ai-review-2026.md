@@ -1,5 +1,5 @@
 ---
-title: "Jasper AI Review 2026: Features, Pricing and Limitations"
+title: "Jasper AI Review 2026: Features & Pricing"
 date: 2026-05-28
 categories: [Reviews, AI Tools]
 tags: [jasper-ai, ai-writing, content-creation, review, blogging, affiliate-marketing, seo]
