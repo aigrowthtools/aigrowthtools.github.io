@@ -1,5 +1,5 @@
 ---
-title: "Surfer SEO Review 2026: Content Editor, Pricing and Limitations"
+title: "Surfer SEO Review 2026: Features & Pricing"
 date: 2026-06-07
 categories: [Reviews, SEO Tools]
 tags: [surfer-seo, seo, content-optimization, keyword-research, review, blogging, affiliate-marketing]
