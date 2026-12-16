@@ -1,5 +1,5 @@
 ---
-title: "Hostinger Review 2026: Pricing, Renewal Costs and Features"
+title: "Hostinger Review 2026: Plans & Costs"
 date: 2026-05-02 18:30:00 +0530
 categories: [Reviews, Web Hosting]
 tags: [hostinger, web-hosting, wordpress-hosting, vps, review, blogging]
