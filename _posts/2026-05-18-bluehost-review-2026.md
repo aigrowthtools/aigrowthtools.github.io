@@ -1,5 +1,5 @@
 ---
-title: "Bluehost Review 2026: WordPress Hosting, Pricing and Pros and Cons"
+title: "Bluehost Review 2026: WordPress Hosting"
 date: 2026-05-18
 categories: [Reviews, Web Hosting]
 tags: [bluehost, web-hosting, wordpress-hosting, review, blogging, beginners]
