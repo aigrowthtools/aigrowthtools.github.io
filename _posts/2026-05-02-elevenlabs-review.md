@@ -1,5 +1,5 @@
 ---
-title: "ElevenLabs Review 2026: Pricing, Free Plan, Pros and Cons"
+title: "ElevenLabs Review 2026: Pricing & Free Plan"
 date: 2026-05-02 12:00:00 +0530
 categories: [Reviews, AI Tools]
 tags: [ai, software, review, text-to-speech, voice-cloning, elevenlabs]
