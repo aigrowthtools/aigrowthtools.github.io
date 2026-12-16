@@ -138,3 +138,8 @@ If you're serious about adding AI-generated voice to your product or content wor
 ---
 
 *Have you used ElevenLabs? Drop your experience in the comments below — we'd love to hear how it's working in real-world projects.*
+
+
+## Plan your narration budget
+
+Before choosing a subscription, use our [AI voiceover cost and monthly budget guide](/posts/ai-voiceover-cost-calculator/) to estimate narration volume and retakes.
