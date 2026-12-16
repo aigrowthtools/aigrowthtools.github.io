@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Privacy Policy
+description: "Learn how AI Tool Growth handles website analytics, cookies, affiliate tracking, email inquiries and privacy choices."
 icon: fas fa-user-shield
 order: 2
 ---
@@ -11,7 +12,7 @@ order: 2
  
 ## Privacy Policy — AI Tool Growth
  
-At **AI Growth Tools** ("we", "our", "us", "website"), your privacy is a priority. This Privacy Policy explains what information we collect when you visit our website, how we use it, and how we protect it.
+At **AI Tool Growth** ("we", "our", "us", "website"), your privacy is a priority. This Privacy Policy explains what information we collect when you visit our website, how we use it, and how we protect it.
  
 By using this website, you agree to the terms of this Privacy Policy. If you do not agree, please discontinue use of the site.
  
@@ -80,7 +81,7 @@ For more information, see [Google's Privacy Policy](https://policies.google.com/
  
 ### D) Google AdSense — Third-Party Advertising
  
-**AI Growth Tools** uses **Google AdSense** to display advertisements. Google AdSense is an advertising service provided by Google LLC.
+**AI Tool Growth** uses **Google AdSense** to display advertisements. Google AdSense is an advertising service provided by Google LLC.
  
 **How Google AdSense works:**
  
