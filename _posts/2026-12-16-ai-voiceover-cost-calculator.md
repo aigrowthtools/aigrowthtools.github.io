@@ -1,9 +1,12 @@
 ---
-title: "AI Voiceover Cost: Calculate Your Monthly Budget"
+title: "AI Voiceover Cost: Monthly Budget Guide"
 date: 2026-12-16 12:00:00 +0530
 categories: [AI Tools, Blogging Tips]
 tags: [voiceover, elevenlabs, youtube, budgeting]
 description: "Estimate AI narration costs using video length, publishing frequency, script length and retakes before choosing a voice generator plan."
+image:
+  path: /assets/img/posts/elevenlabs-review-2026.jpg
+  alt: AI voice generation and narration budgeting
 ---
 
 AI voiceover subscriptions are easier to compare when you know how much narration you actually need. A five-minute video and a five-minute generated audio file are not always the same thing: retakes and alternative readings can increase usage.
