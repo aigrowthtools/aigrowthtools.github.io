@@ -1,5 +1,5 @@
 ---
-title: "Grammarly Review 2026: Free vs Paid, Features and Limitations"
+title: "Grammarly Review 2026: Free vs Paid"
 date: 2026-06-18
 categories: [Reviews, AI Tools]
 tags: [grammarly, ai-writing, grammar-checker, review, blogging, content-creation, writing-tools]
