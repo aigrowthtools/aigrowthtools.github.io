@@ -1,5 +1,5 @@
 ---
-title: "Writesonic Review 2026: AI Writing, SEO Features and Pricing"
+title: "Writesonic Review 2026: Features & Pricing"
 date: 2026-06-25
 categories: [Reviews, AI Tools]
 tags: [writesonic, ai-writing, content-creation, seo, review, blogging, affiliate-marketing]
