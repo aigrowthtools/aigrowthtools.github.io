@@ -1,5 +1,5 @@
 ---
-title: "Canva Pro Review 2026: Pricing, Free vs Pro and Is It Worth It?"
+title: "Canva Pro Review 2026: Free vs Pro"
 date: 2026-05-24
 categories: [Reviews, AI Tools]
 tags: [canva, canva-pro, graphic-design, ai-tools, review, content-creation, blogging]
