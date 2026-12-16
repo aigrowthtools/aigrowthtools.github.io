@@ -1,5 +1,5 @@
 ---
-title: "Semrush Review 2026: SEO Features, Pricing and Alternatives"
+title: "Semrush Review 2026: Features & Pricing"
 date: 2026-05-30
 categories: [Reviews, SEO Tools]
 tags: [semrush, seo, keyword-research, competitor-analysis, review, blogging, affiliate-marketing, rank-tracking]
