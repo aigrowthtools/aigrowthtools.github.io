@@ -1,5 +1,6 @@
 ---
 title: About Us
+description: "Learn about AI Tool Growth, our editorial approach, affiliate disclosures and guides for creators and online businesses."
 icon: fas fa-info-circle
 order: 4
 ---
