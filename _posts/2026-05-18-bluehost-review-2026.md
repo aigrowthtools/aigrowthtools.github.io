@@ -31,8 +31,8 @@ I went through **30 days of real testing, independent speed benchmarks, pricing 
 
 ---
 
-![Bluehost Dashboard and WordPress Interface 2026](/assets/img/posts/bluehost-dashboard-2026.jpg)
-_Bluehost's redesigned custom dashboard — clean, modern, and beginner-friendly in 2026._
+![Illustration of hosting and website management](/assets/img/posts/bluehost-dashboard-2026.jpg)
+_Conceptual illustration of a website-management dashboard, not a Bluehost screenshot._
 
 ---
 
@@ -113,8 +113,8 @@ Bluehost offers a complete range of hosting types as your website grows:
 
 ---
 
-![Bluehost WordPress Onboarding Setup](/assets/img/posts/bluehost-wordpress-setup.jpg)
-_Bluehost's step-by-step WordPress setup wizard — the most beginner-friendly onboarding in the hosting industry._
+![Illustration of the WordPress website setup process](/assets/img/posts/bluehost-wordpress-setup.jpg)
+_Conceptual illustration of setting up a WordPress website, not a Bluehost installation screenshot._
 
 ---
 
@@ -179,8 +179,8 @@ The **Basic plan jumps from $2.95/mo to $10.99/mo at renewal** — a 3.7× incre
 
 ---
 
-![Bluehost Pricing Plans 2026 Breakdown](/assets/img/posts/bluehost-pricing-2026.jpg)
-_Bluehost's pricing at a glance — intro rates are competitive, but renewal prices require planning._
+![Illustration of hosting subscription and renewal costs](/assets/img/posts/bluehost-pricing-2026.jpg)
+_Conceptual illustration of comparing hosting plans and budgeting for renewal costs._
 
 ---
 

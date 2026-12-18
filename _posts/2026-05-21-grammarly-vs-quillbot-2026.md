@@ -40,8 +40,8 @@ Read on to find out which one you actually need — or whether you need both.
 
 ---
 
-![Grammarly vs QuillBot Interface](/assets/img/posts/grammarly-vs-quillbot-interface.jpg)
-*Left: Grammarly's real-time editor. Right: QuillBot's newly updated paraphrasing and design workspace.*
+![Illustration comparing grammar editing and paraphrasing workflows](/assets/img/posts/grammarly-vs-quillbot-interface.jpg)
+*Conceptual comparison of proofreading and paraphrasing workflows, not screenshots of either tool.*
 
 ---
 
@@ -131,8 +131,8 @@ Grammarly does offer AI rewriting suggestions, but they're limited to sentence-l
 
 ### Grammarly's Exclusive Features
 
-![Grammarly Tone Detection](/assets/img/posts/grammarly-tone-detection.jpg)
-*Grammarly's tone detector — a unique feature that tells you exactly how your writing sounds to readers.*
+![Illustration of writing tone analysis](/assets/img/posts/grammarly-vs-quillbot-tone-detection.jpg)
+*Conceptual illustration of how writing tone can be analyzed.*
 
 * 🎯 **Tone Detection:** Grammarly can analyze your writing and tell you if it sounds "confident," "friendly," "diplomatic," or "aggressive" — with suggestions to adjust accordingly. No other tool does this well.
 * 🔄 **Works Everywhere:** Grammarly's browser extension works silently across Gmail, Google Docs, Word, Slack, and over 500,000 other platforms.
@@ -181,8 +181,8 @@ In May 2026, QuillBot completely rebranded. They ditched their old look for a sl
 
 At ~$8.33/month annually, QuillBot Premium is noticeably more affordable, especially now that it includes an entire creative design workspace.
 
-![Grammarly vs QuillBot Pricing 2026](/assets/img/posts/grammarly-vs-quillbot-pricing.jpg)
-*Grammarly vs QuillBot pricing side by side — QuillBot wins on cost, Grammarly wins on value-per-feature.*
+![Illustration of comparing writing-assistant subscriptions](/assets/img/posts/grammarly-vs-quillbot-pricing.jpg)
+*Conceptual illustration of comparing subscription costs and features.*
 
 ---
 
