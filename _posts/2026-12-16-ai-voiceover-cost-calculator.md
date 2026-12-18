@@ -5,7 +5,7 @@ categories: [AI Tools, Blogging Tips]
 tags: [voiceover, elevenlabs, youtube, budgeting]
 description: "Estimate AI narration costs using video length, publishing frequency, script length and retakes before choosing a voice generator plan."
 image:
-  path: /assets/img/posts/elevenlabs-review-2026.jpg
+  path: /assets/img/posts/ai-voiceover-cost-guide-2026.jpg
   alt: AI voice generation and narration budgeting
 ---
 
