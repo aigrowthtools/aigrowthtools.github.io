@@ -94,7 +94,7 @@ SOFTWARE.
       {%- capture title -%}
         {%- if page.collection == 'tabs' -%}
           {%- assign tab_key = page.title | downcase -%}
-          {{- site.data.locales[include.lang].tabs[tab_key] -}}
+          {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title | escape -}}
         {%- else -%}
           {{- page.title -}}
         {%- endif -%}

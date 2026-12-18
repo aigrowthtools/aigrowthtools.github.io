@@ -3,6 +3,9 @@ layout: page
 title: Terms and Conditions
 icon: fas fa-file-contract
 order: 3
+description: "Read the terms for using AI Tool Growth, including the rules for site content, affiliate links, third-party services and contact information."
+seo:
+  type: WebPage
 ---
 
 *Last Updated: May 2026*
