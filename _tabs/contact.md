@@ -4,6 +4,8 @@ title: Contact
 description: "Contact AI Tool Growth for article corrections, tool suggestions, collaboration inquiries and reader feedback."
 icon: fas fa-envelope
 order: 4
+seo:
+  type: WebPage
 ---
 
 ## Get in Touch 📬

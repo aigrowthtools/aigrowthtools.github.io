@@ -4,6 +4,8 @@ title: Privacy Policy
 description: "Learn how AI Tool Growth handles website analytics, cookies, affiliate tracking, email inquiries and privacy choices."
 icon: fas fa-user-shield
 order: 2
+seo:
+  type: WebPage
 ---
 *Last Updated: May 2026*
 *Effective Date: May 1, 2026*
