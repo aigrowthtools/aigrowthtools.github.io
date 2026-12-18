@@ -9,7 +9,7 @@ image:
   alt: Bluehost Review 2026 — Is It Worth It for WordPress?
 ---
 
-> ⚠️ **Affiliate Disclosure:** This post contains affiliate links. If you sign up through my link, I may earn a small commission at no extra cost to you. All reviews are based on independent research and honest testing. [Learn more](#).
+> ⚠️ **Affiliate Disclosure:** This post contains affiliate links. If you sign up through my link, I may earn a small commission at no extra cost to you. All reviews are based on independent research and honest testing. [Learn more](/privacy-policy/).
 
 ---
 
