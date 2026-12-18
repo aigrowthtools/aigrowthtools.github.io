@@ -50,6 +50,34 @@ jobs:
         env:
           JEKYLL_ENV: "production"
 
+      - name: Optimize published images
+        run: |
+          python3 -m venv /tmp/site-image-opt
+          /tmp/site-image-opt/bin/pip install Pillow==11.3.0
+          /tmp/site-image-opt/bin/python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          import io
+          root = Path('_site')
+          for p in root.rglob('assets/img/posts/*.jpg'):
+              with Image.open(p) as original:
+                  im = ImageOps.exif_transpose(original).convert('RGB')
+                  out = io.BytesIO()
+                  im.save(out, format='JPEG', quality=84, optimize=True, progressive=True)
+              data = out.getvalue()
+              if len(data) < p.stat().st_size:
+                  p.write_bytes(data)
+          for p in root.rglob('assets/logo.png'):
+              with Image.open(p) as original:
+                  im = original.convert('RGBA')
+                  im.thumbnail((320, 320), Image.Resampling.LANCZOS)
+                  out = io.BytesIO()
+                  im.save(out, format='PNG', optimize=True)
+              data = out.getvalue()
+              if len(data) < p.stat().st_size:
+                  p.write_bytes(data)
+          PY
+
       - name: Test site
         run: |
           bundle exec htmlproofer _site \
