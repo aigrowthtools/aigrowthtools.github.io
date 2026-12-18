@@ -1,5 +1,5 @@
 ---
-title: "Hostinger vs SiteGround 2026: Costs & Features"
+title: "Hostinger vs SiteGround 2026"
 date: 2026-06-04
 categories: [Comparisons, Web Hosting]
 tags: [hostinger, siteground, web-hosting, wordpress, comparison, review, blogging]
