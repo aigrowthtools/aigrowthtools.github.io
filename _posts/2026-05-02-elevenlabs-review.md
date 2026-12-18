@@ -33,8 +33,8 @@ In this review, we break down everything you need to know — features, pricing,
 
 ---
 
-![ElevenLabs Dashboard Overview](/assets/img/posts/elevenlabs-dashboard.jpg)
-_ElevenLabs' clean, intuitive dashboard — everything accessible from one place._
+![Illustration of an AI text-to-speech workflow](/assets/img/posts/elevenlabs-dashboard.jpg)
+_Illustration of a text-to-speech recording workflow, not a screenshot of ElevenLabs._
 
 ## Key Features That Stand Out
 
@@ -54,8 +54,8 @@ ElevenLabs has evolved well beyond simple text-to-speech. Here's what makes it g
 
 - **Robust API Access:** Developers get clean, well-documented API support on mid-tier plans and above, with high-quality **44.1 kHz PCM audio output** available at the Pro level and beyond.
 
-![ElevenLabs Voice Cloning Feature](/assets/img/posts/elevenlabs-voice-cloning.jpg)
-_ElevenLabs' voice cloning tool lets you create a digital voice in minutes._
+![Illustration of consent-based AI voice cloning](/assets/img/posts/elevenlabs-voice-cloning.jpg)
+_Conceptual illustration of recording a voice sample and synthesizing speech._
 
 > 🎯 **Ready to hear the difference?** <a href="https://try.elevenlabs.io/g08bxf50efc5" target="_blank" rel="nofollow sponsored" style="color: #FF6B35; font-weight: bold; text-decoration: underline;">Try ElevenLabs for FREE →</a>
 
@@ -89,8 +89,8 @@ No tool is perfect. Here's a balanced look at where ElevenLabs shines — and wh
 
 ElevenLabs uses a **credit-based subscription model**, where each plan allocates a monthly credit pool. One credit equals one text character on the standard Multilingual model, while the Flash model costs between 0.5 and 1 credit per character, effectively doubling your output efficiency.
 
-![ElevenLabs Pricing Plans 2026](/assets/img/posts/elevenlabs-pricing-2026.jpg)
-_ElevenLabs offers plans for every level — from free testers to enterprise teams._
+![Illustration of AI narration subscription costs and credits](/assets/img/posts/elevenlabs-pricing-2026.jpg)
+_Conceptual illustration of budgeting for narration credits and subscription costs._
 
 Here's a quick breakdown of the key plans:
 
