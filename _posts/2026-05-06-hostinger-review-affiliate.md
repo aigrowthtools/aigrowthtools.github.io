@@ -31,8 +31,8 @@ In this comprehensive review, I've tested Hostinger across speed, uptime, featur
 
 ---
 
-![Hostinger hPanel Dashboard](/assets/img/posts/hostinger-hpanel-dashboard.jpg)
-*Hostinger's custom hPanel — one of the cleanest, most beginner-friendly dashboards in the hosting industry.*
+![Illustration of a web hosting control panel](/assets/img/posts/hostinger-hpanel-dashboard.jpg)
+*Conceptual illustration of hosting management, not a screenshot of Hostinger hPanel.*
 
 ---
 
@@ -94,8 +94,8 @@ Hostinger includes free professional email with all plans. You can create a busi
 **🖥️ hPanel — The Easiest Hosting Dashboard in the Market**
 Hostinger ditched cPanel and built their own control panel called hPanel. It is widely considered the most beginner-friendly hosting dashboard available, with resource monitoring, one-click app installers, and a clean layout that even complete beginners can navigate within minutes.
 
-![Hostinger Speed Test GTmetrix](/assets/img/posts/hostinger-speed-test-2026.jpg)
-*Real speed test results: Hostinger Business Plan recorded 31ms load handling time and 99.99% uptime in Q4 2025.*
+![Illustration of web hosting speed and uptime testing](/assets/img/posts/hostinger-speed-test-2026.jpg)
+*Conceptual illustration of speed and uptime testing, not a measured benchmark or GTmetrix screenshot.*
 
 ---
 
@@ -153,8 +153,8 @@ After weeks of testing and research, here's a balanced, honest breakdown:
 
 ---
 
-![Hostinger Pricing Plans 2026](/assets/img/posts/hostinger-pricing-plans-2026.jpg)
-*Hostinger's six hosting tiers clearly laid out — from beginner-friendly to enterprise-scale.*
+![Illustration of comparing web hosting subscription plans](/assets/img/posts/hostinger-pricing-plans-2026.jpg)
+*Conceptual illustration of comparing hosting plans and subscription costs.*
 
 ---
 
@@ -195,8 +195,8 @@ What makes Hostinger particularly strong for WordPress:
 * Staging environment available on Business plan and above — test changes before pushing to live
 * Automatic WordPress updates to keep your site secure without manual intervention
 
-![Hostinger WordPress Installation](/assets/img/posts/hostinger-wordpress-install.jpg)
-*WordPress installs in under 2 minutes on Hostinger — no technical knowledge required.*
+![Illustration of setting up a WordPress website](/assets/img/posts/hostinger-wordpress-install.jpg)
+*Conceptual illustration of the WordPress website setup process.*
 
 ---
 

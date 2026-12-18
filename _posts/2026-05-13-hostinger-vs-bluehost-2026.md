@@ -55,8 +55,8 @@ By the end of this post, you'll know exactly which host to choose — no confusi
 
 ---
 
-![Hostinger vs Bluehost Dashboard Comparison](/assets/img/posts/hostinger-vs-bluehost-dashboard.jpg)
-_Left: Hostinger's hPanel. Right: Bluehost's cPanel. Both are beginner-friendly, but hPanel feels cleaner._
+![Illustration of two web hosting control panel approaches](/assets/img/posts/hostinger-vs-bluehost-dashboard.jpg)
+_Conceptual comparison of hosting-management layouts, not screenshots of either provider._
 
 ---
 
@@ -137,8 +137,8 @@ For **US-only audiences**, Bluehost's speed is closer and competitive.
 
 ---
 
-![Speed Test Chart Hostinger vs Bluehost](/assets/img/posts/hostinger-vs-bluehost-speed-test.jpg)
-_Independent speed test results: Hostinger wins on full load time and global performance. Bluehost wins on Speed Index._
+![Illustration of comparing web hosting performance](/assets/img/posts/hostinger-vs-bluehost-speed-test.jpg)
+_Conceptual illustration of performance testing, not measured benchmark results._
 
 ---
 
