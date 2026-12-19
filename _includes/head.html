@@ -73,6 +73,13 @@ SOFTWARE.
     {% assign seo_tags = seo_tags | replace: old_meta_clip, new_meta_clip %}
   {% endif %}
 
+  {%- if page.layout == 'category' or page.layout == 'tag' -%}
+    {%- assign archive_topic = page.title | strip_html | normalize_whitespace | escape -%}
+    {%- capture archive_description -%}Browse {{ archive_topic }} articles on AI Tool Growth, including related reviews, comparisons and practical guides for creators and online businesses.{%- endcapture -%}
+    {%- assign default_description = site.description | normalize_whitespace | escape -%}
+    {%- assign seo_tags = seo_tags | replace: default_description, archive_description -%}
+  {%- endif -%}
+
   {{ seo_tags }}
 
   {%- if site.social.fediverse_handle %}
@@ -92,7 +99,17 @@ SOFTWARE.
     {%- if page.layout == 'home' -%}AI Tool Reviews &amp; Hosting Guides{% if paginator.page > 1 %} · Page {{ paginator.page }}{% endif %} | {% endif -%}
     {%- unless page.layout == 'home' -%}
       {%- capture title -%}
-        {%- if page.collection == 'tabs' -%}
+        {%- if page.layout == 'archives' -%}
+          Article Archives by Date
+        {%- elsif page.layout == 'categories' -%}
+          Browse Articles by Category
+        {%- elsif page.layout == 'tags' -%}
+          Browse Tools and Topics
+        {%- elsif page.layout == 'category' -%}
+          {{- page.title | escape }} Guides &amp; Reviews
+        {%- elsif page.layout == 'tag' -%}
+          Articles about {{ page.title | escape -}}
+        {%- elsif page.collection == 'tabs' -%}
           {%- assign tab_key = page.title | downcase -%}
           {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title | escape -}}
         {%- else -%}
