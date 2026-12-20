@@ -1,0 +1,92 @@
+name: Live mobile and crawl checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-site-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test tools
+        run: npm install --prefix "$RUNNER_TEMP/site-check" --no-save --no-package-lock playwright@1.56.1 lighthouse@12
+      - name: Verify calculator on mobile
+        run: |
+          node <<'JS'
+          const { chromium, devices } = require(process.env.RUNNER_TEMP + '/site-check/node_modules/playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({channel: 'chrome', headless: true});
+            try {
+              const page = await browser.newPage({...devices['Pixel 7'], serviceWorkers: 'block'});
+              await page.route(/google-analytics\.com|googletagmanager\.com|analytics\.google\.com/, route => route.abort());
+              const response = await page.goto('https://aitoolgrowth.com/posts/ai-voiceover-cost-calculator/', {waitUntil:'domcontentloaded', timeout:45000});
+              assert.equal(response.status(), 200);
+              await page.locator('#vc-videos').fill('10');
+              await page.waitForFunction(() => document.getElementById('vc-total').textContent === '58,500');
+              await page.locator('#vc-price').fill('24');
+              await page.waitForFunction(() => document.getElementById('vc-cost').textContent === '$0.40');
+              await page.locator('#vc-videos').fill('');
+              await page.waitForFunction(() => document.getElementById('vc-results').hidden);
+              await page.locator('#vc-videos').fill('8');
+              await page.waitForFunction(() => document.getElementById('vc-total').textContent === '46,800');
+              const layout = await page.locator('#voiceover-calculator').evaluate(el => ({width:el.clientWidth,scrollWidth:el.scrollWidth,viewport:innerWidth}));
+              console.log('Mobile calculator layout:', JSON.stringify(layout));
+              assert.ok(layout.scrollWidth <= layout.width + 2, 'Calculator horizontal overflow');
+              console.log('PASS: mobile calculator inputs, cost, invalid input and layout.');
+            } finally { await browser.close(); }
+          })().catch(e => { console.error(e); process.exitCode=1; });
+          JS
+      - name: Check live robots and sitemap
+        if: always()
+        run: |
+          curl --fail --silent --show-error --max-time 30 https://aitoolgrowth.com/robots.txt
+          curl --fail --silent --show-error --max-time 30 https://aitoolgrowth.com/sitemap.xml -o /tmp/site-sitemap.xml
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('/tmp/site-sitemap.xml').getroot()
+          urls = [e.text for e in root.findall('.//{*}loc')]
+          print('Sitemap entries:', len(urls))
+          assert 'https://aitoolgrowth.com/posts/ai-voiceover-cost-calculator/' in urls
+          print('PASS: calculator URL is in the live sitemap.')
+          PY
+      - name: Measure live mobile performance
+        if: always()
+        run: |
+          mkdir -p /tmp/site-lighthouse
+          for page in home calculator; do
+            if [ "$page" = home ]; then url=https://aitoolgrowth.com/; else url=https://aitoolgrowth.com/posts/ai-voiceover-cost-calculator/; fi
+            "$RUNNER_TEMP/site-check/node_modules/.bin/lighthouse" "$url" --only-categories=performance --chrome-flags="--headless --no-sandbox" --max-wait-for-load=45000 --output=json --output-path="/tmp/site-lighthouse/$page.json" --quiet
+          done
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          for path in sorted(Path('/tmp/site-lighthouse').glob('*.json')):
+              d=json.loads(path.read_text())
+              if d.get('runtimeError'):
+                  raise RuntimeError(d['runtimeError'])
+              a=d['audits']
+              row=f"{path.stem}: performance={round(d['categories']['performance']['score']*100)}, LCP={a['largest-contentful-paint']['numericValue']:.0f}ms, CLS={a['cumulative-layout-shift']['numericValue']:.3f}, TBT={a['total-blocking-time']['numericValue']:.0f}ms"
+              print(row)
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(row+'\n\n')
+              for key in ['render-blocking-resources','unused-javascript','unused-css-rules','uses-optimized-images','modern-image-formats','uses-responsive-images']:
+                  if key in a and a[key].get('score') is not None and a[key]['score']<1:
+                      print(key, a[key].get('displayValue',''))
+          PY
+      - name: Save Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-lighthouse
+          path: /tmp/site-lighthouse/*.json
+          retention-days: 7
