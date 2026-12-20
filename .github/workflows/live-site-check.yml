@@ -1,16 +1,17 @@
 name: Live mobile and crawl checks
 on:
   workflow_dispatch:
-  push:
+  workflow_run:
+    workflows: ['Build and Deploy']
+    types: [completed]
     branches: [main]
-    paths:
-      - '.github/workflows/live-site-check.yml'
 
 permissions:
   contents: read
 
 jobs:
   verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -82,6 +83,10 @@ jobs:
               for key in ['render-blocking-resources','unused-javascript','unused-css-rules','uses-optimized-images','modern-image-formats','uses-responsive-images']:
                   if key in a and a[key].get('score') is not None and a[key]['score']<1:
                       print(key, a[key].get('displayValue',''))
+                      for item in a[key].get('details',{}).get('items',[])[:5]:
+                          print('  ', item.get('url',''), item.get('wastedMs',item.get('wastedBytes','')))
+              for item in a.get('layout-shift-elements',{}).get('details',{}).get('items',[])[:5]:
+                  print('Layout shift:',item.get('node',{}).get('selector',''),item.get('score',''))
           PY
       - name: Save Lighthouse reports
         if: always()

@@ -15,14 +15,14 @@ AI voiceover subscriptions are easier to compare when you know how much narratio
 
 <section id="voiceover-calculator" class="border rounded p-3 my-3" aria-labelledby="voiceover-calculator-heading">
   <h3 id="voiceover-calculator-heading" class="h5 mt-0">Free monthly narration budget calculator</h3>
-  <p>Adjust the estimates to match your workflow. No sign-up, and no data is submitted.</p>
-  <div class="row g-3">
-    <div class="col-12 col-sm-6"><label class="form-label" for="vc-videos">Videos per month</label><input class="form-control" id="vc-videos" type="number" min="1" max="1000" step="1" value="8" inputmode="numeric"></div>
-    <div class="col-12 col-sm-6"><label class="form-label" for="vc-minutes">Narrated minutes per video</label><input class="form-control" id="vc-minutes" type="number" min="0.1" max="600" step="0.1" value="6" inputmode="decimal"></div>
-    <div class="col-12 col-sm-6"><label class="form-label" for="vc-wpm">Spoken words per minute</label><input class="form-control" id="vc-wpm" type="number" min="1" max="400" step="1" value="130" inputmode="numeric"></div>
-    <div class="col-12 col-sm-6"><label class="form-label" for="vc-chars">Characters per word (including spaces)</label><input class="form-control" id="vc-chars" type="number" min="1" max="30" step="0.1" value="6" inputmode="decimal"></div>
-    <div class="col-12 col-sm-6"><label class="form-label" for="vc-buffer">Retake buffer (%)</label><input class="form-control" id="vc-buffer" type="number" min="0" max="300" step="1" value="25" inputmode="numeric"></div>
-    <div class="col-12 col-sm-6"><label class="form-label" for="vc-price">Monthly plan price in USD (optional)</label><input class="form-control" id="vc-price" type="number" min="0" max="1000000" step="0.01" placeholder="e.g. 22" inputmode="decimal"></div>
+  <p>Adjust the estimates to match your workflow. No sign-up; calculator inputs stay in your browser.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;min-width:0;">
+    <div style="min-width:0;overflow-wrap:anywhere;"><label class="form-label" for="vc-videos">Videos per month</label><input class="form-control" style="width:100%;min-width:0;max-width:100%;box-sizing:border-box;" id="vc-videos" type="number" min="1" max="1000" step="1" value="8" inputmode="numeric"></div>
+    <div style="min-width:0;overflow-wrap:anywhere;"><label class="form-label" for="vc-minutes">Narrated minutes per video</label><input class="form-control" style="width:100%;min-width:0;max-width:100%;box-sizing:border-box;" id="vc-minutes" type="number" min="0.1" max="600" step="0.1" value="6" inputmode="decimal"></div>
+    <div style="min-width:0;overflow-wrap:anywhere;"><label class="form-label" for="vc-wpm">Spoken words per minute</label><input class="form-control" style="width:100%;min-width:0;max-width:100%;box-sizing:border-box;" id="vc-wpm" type="number" min="1" max="400" step="1" value="130" inputmode="numeric"></div>
+    <div style="min-width:0;overflow-wrap:anywhere;"><label class="form-label" for="vc-chars">Characters per word (including spaces)</label><input class="form-control" style="width:100%;min-width:0;max-width:100%;box-sizing:border-box;" id="vc-chars" type="number" min="1" max="30" step="0.1" value="6" inputmode="decimal"></div>
+    <div style="min-width:0;overflow-wrap:anywhere;"><label class="form-label" for="vc-buffer">Retake buffer (%)</label><input class="form-control" style="width:100%;min-width:0;max-width:100%;box-sizing:border-box;" id="vc-buffer" type="number" min="0" max="300" step="1" value="25" inputmode="numeric"></div>
+    <div style="min-width:0;overflow-wrap:anywhere;"><label class="form-label" for="vc-price">Monthly plan price in USD (optional)</label><input class="form-control" style="width:100%;min-width:0;max-width:100%;box-sizing:border-box;" id="vc-price" type="number" min="0" max="1000000" step="0.01" placeholder="e.g. 22" inputmode="decimal"></div>
   </div>
   <div class="border-top mt-3 pt-3" aria-live="polite" aria-atomic="true">
     <p id="vc-error" class="mb-2" role="status" hidden></p>
