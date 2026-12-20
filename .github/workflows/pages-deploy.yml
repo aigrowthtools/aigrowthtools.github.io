@@ -78,6 +78,9 @@ jobs:
                   p.write_bytes(data)
           PY
 
+      - name: Add responsive WebP image variants
+        run: /tmp/site-image-opt/bin/python scripts/responsive-images.py
+
       - name: Test site
         run: |
           bundle exec htmlproofer _site \
