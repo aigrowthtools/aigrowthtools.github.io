@@ -1,9 +1,9 @@
 ---
-title: "AI Voiceover Cost: Monthly Budget Guide"
+title: "AI Voiceover Cost Calculator: Monthly Budget"
 date: 2026-12-16 12:00:00 +0530
 categories: [AI Tools, Blogging Tips]
 tags: [voiceover, elevenlabs, youtube, budgeting]
-description: "Estimate AI narration costs using video length, publishing frequency, script length and retakes before choosing a voice generator plan."
+description: "Use a free AI voiceover calculator to estimate monthly narration minutes, character usage, retakes and cost per minute before choosing a plan."
 image:
   path: /assets/img/posts/ai-voiceover-cost-guide-2026.jpg
   alt: AI voice generation and narration budgeting
@@ -12,6 +12,32 @@ image:
 AI voiceover subscriptions are easier to compare when you know how much narration you actually need. A five-minute video and a five-minute generated audio file are not always the same thing: retakes and alternative readings can increase usage.
 
 ## Calculate your monthly usage
+
+<section id="voiceover-calculator" class="border rounded p-3 my-3" aria-labelledby="voiceover-calculator-heading">
+  <h3 id="voiceover-calculator-heading" class="h5 mt-0">Free monthly narration budget calculator</h3>
+  <p>Adjust the estimates to match your workflow. No sign-up, and no data is submitted.</p>
+  <div class="row g-3">
+    <div class="col-12 col-sm-6"><label class="form-label" for="vc-videos">Videos per month</label><input class="form-control" id="vc-videos" type="number" min="1" max="1000" step="1" value="8" inputmode="numeric"></div>
+    <div class="col-12 col-sm-6"><label class="form-label" for="vc-minutes">Narrated minutes per video</label><input class="form-control" id="vc-minutes" type="number" min="0.1" max="600" step="0.1" value="6" inputmode="decimal"></div>
+    <div class="col-12 col-sm-6"><label class="form-label" for="vc-wpm">Spoken words per minute</label><input class="form-control" id="vc-wpm" type="number" min="1" max="400" step="1" value="130" inputmode="numeric"></div>
+    <div class="col-12 col-sm-6"><label class="form-label" for="vc-chars">Characters per word (including spaces)</label><input class="form-control" id="vc-chars" type="number" min="1" max="30" step="0.1" value="6" inputmode="decimal"></div>
+    <div class="col-12 col-sm-6"><label class="form-label" for="vc-buffer">Retake buffer (%)</label><input class="form-control" id="vc-buffer" type="number" min="0" max="300" step="1" value="25" inputmode="numeric"></div>
+    <div class="col-12 col-sm-6"><label class="form-label" for="vc-price">Monthly plan price in USD (optional)</label><input class="form-control" id="vc-price" type="number" min="0" max="1000000" step="0.01" placeholder="e.g. 22" inputmode="decimal"></div>
+  </div>
+  <div class="border-top mt-3 pt-3" aria-live="polite" aria-atomic="true">
+    <p id="vc-error" class="mb-2" role="status" hidden></p>
+    <dl id="vc-results" class="mb-0">
+      <dt>Final narrated minutes per month</dt><dd id="vc-final">48</dd>
+      <dt>Estimated generated minutes including retakes</dt><dd id="vc-generated">60</dd>
+      <dt>Estimated characters including retakes</dt><dd id="vc-total" class="fs-4 fw-bold">46,800</dd>
+      <dt>Plan cost per final narrated minute</dt><dd id="vc-cost">Enter your monthly plan price.</dd>
+    </dl>
+  </div>
+  <noscript><p>JavaScript is disabled. Use the formula and examples below to calculate your budget manually.</p></noscript>
+  <p class="small mt-3 mb-0">Estimates only. Character counts are not necessarily provider credits. Check model-specific billing, taxes, commercial rights and plan limits before purchasing.</p>
+</section>
+<script src="/assets/js/voiceover-calculator.js" defer></script>
+
 
 1. Multiply the number of videos per month by narrated minutes per video.
 2. Estimate spoken words per minute. Use 130 as an illustrative starting point and adjust after recording a sample.

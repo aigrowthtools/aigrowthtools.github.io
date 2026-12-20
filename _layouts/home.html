@@ -72,7 +72,17 @@ SOFTWARE.
 {% endif %}
 
 <h1 class="h3 mt-3">AI tool reviews and web hosting guides{% if paginator.page > 1 %} · Page {{ paginator.page }}{% endif %}</h1>
-<p><a href="{{ '/posts/welcome/' | relative_url }}">Start here</a> · <a href="{{ '/posts/hostinger-vs-bluehost-2026/' | relative_url }}">Compare hosting</a> · <a href="{{ '/posts/grammarly-vs-quillbot-2026/' | relative_url }}">Compare writing tools</a></p>
+{% if paginator.page == 1 %}
+  <nav aria-label="Find a guide by topic" class="border rounded p-3 mb-3">
+    <h2 class="h5 mt-0 mb-2">Find the right tool for your next project</h2>
+    <p class="mb-2">Voice and video: <a href="{{ '/posts/elevenlabs-review/' | relative_url }}">ElevenLabs review</a> · <a href="{{ '/posts/ai-voiceover-cost-calculator/' | relative_url }}">Free voiceover budget calculator</a></p>
+    <p class="mb-2">Design and writing: <a href="{{ '/posts/canva-pro-review-2026/' | relative_url }}">Canva Free vs Pro</a> · <a href="{{ '/posts/grammarly-vs-quillbot-2026/' | relative_url }}">Grammarly vs QuillBot</a></p>
+    <p class="mb-2">Build a website: <a href="{{ '/posts/best-web-hosting-2026/' | relative_url }}">Compare hosting options</a> · <a href="{{ '/posts/how-to-start-a-blog-2026/' | relative_url }}">Start a blog</a></p>
+    <p class="mb-0">New here? <a href="{{ '/posts/welcome/' | relative_url }}">Start with our tool selection guide</a> or <a href="{{ '/archives/' | relative_url }}">browse all articles</a>.</p>
+  </nav>
+{% else %}
+  <p><a href="{{ '/' | relative_url }}">Back to the homepage</a> · <a href="{{ '/archives/' | relative_url }}">Browse all articles</a></p>
+{% endif %}
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% for post in posts %}
     <article class="card-wrapper card">
