@@ -54,6 +54,23 @@ For example, eight videos with six minutes of narration each require 48 minutes 
 
 These are illustrative estimates, not measured provider usage. Some services bill by credits, model, audio duration or other units. Hindi and other languages may have different character counts.
 
+## Count characters from your actual narration script
+
+Use this optional text counter when you already have a Hindi, English or other language script. Paste only the words and punctuation you intend to send to your voice generator. Spaces and line breaks count as characters here; your provider may use different billing rules.
+
+<section id="voiceover-script-counter" class="border rounded p-3 my-3" aria-labelledby="script-counter-heading">
+  <h3 id="script-counter-heading" class="h5 mt-0">Free script character counter</h3>
+  <label for="vsc-text" class="form-label">Paste your narration script</label>
+  <textarea id="vsc-text" class="form-control" rows="5" maxlength="200000" style="width:100%;max-width:100%;box-sizing:border-box;" placeholder="Paste your spoken lines here"></textarea>
+  <dl class="mt-3 mb-0" aria-live="polite" aria-atomic="true">
+    <dt>Characters (Unicode code points, including spaces)</dt><dd id="vsc-characters">0</dd>
+    <dt>Whitespace-separated words (approximate)</dt><dd id="vsc-words">0</dd>
+    <dt>Estimated speaking minutes at the selected speed above</dt><dd id="vsc-duration">0</dd>
+    <dt>Monthly characters for this script length, including retakes</dt><dd id="vsc-monthly">0</dd>
+  </dl>
+  <p class="small mb-0">This counts text locally in your browser; it does not upload or save the script. Word counts may be approximate for languages without spaces. Monthly estimates use the videos and retake buffer above, assuming each video has the same script length. Confirm actual charges with your provider.</p>
+</section>
+
 ## Compare plans without overpaying
 
 Check the provider's current pricing, credit conversion rules, commercial usage rights, overage charges and whether unused credits roll over. Divide the monthly subscription price by the number of usable narrated minutes you expect to produce. Include taxes and currency conversion when relevant.

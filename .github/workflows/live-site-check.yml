@@ -45,6 +45,15 @@ jobs:
               console.log('Mobile calculator layout:', JSON.stringify(layout));
               assert.ok(layout.scrollWidth <= layout.width + 2, 'Calculator horizontal overflow');
               console.log('PASS: mobile calculator inputs, cost, invalid input and layout.');
+              await page.locator('#vsc-text').fill('Hello world');
+              await page.waitForFunction(() => document.getElementById('vsc-characters').textContent === '11');
+              await page.waitForFunction(() => document.getElementById('vsc-words').textContent === '2');
+              await page.waitForFunction(() => document.getElementById('vsc-monthly').textContent === '110');
+              await page.locator('#vsc-text').fill('नमस्ते दुनिया');
+              await page.waitForFunction(() => document.getElementById('vsc-characters').textContent === String(Array.from('नमस्ते दुनिया').length));
+              await page.locator('#vsc-text').fill('');
+              await page.waitForFunction(() => document.getElementById('vsc-monthly').textContent === '0');
+              console.log('PASS: local script counter, English and Hindi input.');
             } finally { await browser.close(); }
           })().catch(e => { console.error(e); process.exitCode=1; });
           JS

@@ -33,3 +33,26 @@
   root.addEventListener('input', update);
   update();
 }());
+
+(function () {
+  'use strict';
+  const script = document.getElementById('vsc-text');
+  if (!script) return;
+  const get = id => document.getElementById(id);
+  const number = new Intl.NumberFormat('en-US', {maximumFractionDigits:2});
+  function update() {
+    const value = script.value;
+    const count = Array.from(value).length;
+    const words = value.trim() ? value.trim().split(/\s+/u).length : 0;
+    const wpm = get('vc-wpm').valueAsNumber;
+    const videos = get('vc-videos').valueAsNumber;
+    const buffer = get('vc-buffer').valueAsNumber;
+    get('vsc-characters').textContent = number.format(count);
+    get('vsc-words').textContent = number.format(words);
+    get('vsc-duration').textContent = Number.isFinite(wpm) && wpm > 0 && get('vc-wpm').validity.valid ? number.format(words / wpm) : 'Enter a valid speaking speed above.';
+    get('vsc-monthly').textContent = Number.isFinite(videos) && videos > 0 && Number.isFinite(buffer) && buffer >= 0 && get('vc-videos').validity.valid && get('vc-buffer').validity.valid ? number.format(Math.ceil(count * videos * (1 + buffer / 100))) : 'Enter valid video and retake values above.';
+  }
+  script.addEventListener('input', update);
+  ['vc-wpm','vc-videos','vc-buffer'].forEach(id => get(id).addEventListener('input', update));
+  update();
+}());
