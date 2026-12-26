@@ -85,11 +85,9 @@
   if (reset) {
     reset.hidden = false;
     reset.addEventListener('click', () => {
-      [...required, 'price'].forEach(id => {
-        const input = get(id);
-        input.value = input.defaultValue;
-        input.dispatchEvent(new Event('input', {bubbles: true}));
-      });
+      const fields = [...required, 'price'].map(get);
+      fields.forEach(input => { input.value = input.defaultValue; });
+      fields.forEach(input => input.dispatchEvent(new Event('input', {bubbles: true})));
       get('videos').focus();
       showStatus('Calculator reset to example values.');
     });
