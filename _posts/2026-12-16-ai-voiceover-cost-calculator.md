@@ -41,7 +41,7 @@ AI voiceover subscriptions are easier to compare when you know how much narratio
   <noscript><p>JavaScript is disabled. Use the formula and examples below to calculate your budget manually.</p></noscript>
   <p class="small mt-3 mb-0">Estimates only. Character counts are not necessarily provider credits. Check model-specific billing, taxes, commercial rights and plan limits before purchasing.</p>
 </section>
-<script src="/assets/js/voiceover-calculator.js" defer></script>
+<script src="/assets/js/voiceover-calculator.js?v=20261226-2" defer></script>
 
 
 1. Multiply the number of videos per month by narrated minutes per video.
