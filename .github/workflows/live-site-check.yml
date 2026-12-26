@@ -86,6 +86,77 @@ jobs:
           assert 'https://aitoolgrowth.com/posts/ai-voiceover-cost-calculator/' in urls
           print('PASS: calculator URL is in the live sitemap.')
           PY
+      - name: Check all article URLs are crawlable and indexable
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlsplit
+          from urllib.request import Request, urlopen
+          from urllib.robotparser import RobotFileParser
+          import xml.etree.ElementTree as ET
+          import re
+          
+          SITE = 'https://aitoolgrowth.com'
+          HEADERS = {'User-Agent': 'AIToolGrowth-SiteCheck/1.0'}
+          
+          def get(url):
+              with urlopen(Request(url, headers=HEADERS), timeout=20) as r:
+                  return r.status, r.geturl(), r.headers, r.read().decode('utf-8', 'replace')
+          
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.canonicals, self.robots, self.links = [], [], []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'link' and 'canonical' in (a.get('rel') or '').lower().split():
+                      self.canonicals.append(a.get('href'))
+                  if tag == 'meta' and (a.get('name') or '').lower() in ('robots', 'googlebot'):
+                      self.robots.append(a.get('content') or '')
+                  if tag == 'a' and a.get('href'):
+                      self.links.append(a['href'])
+          
+          def is_article(url):
+              u = urlsplit(url)
+              return u.scheme == 'https' and u.netloc == 'aitoolgrowth.com' and re.fullmatch(r'/posts/[^/]+/', u.path) and not u.query and not u.fragment
+          
+          def assert_indexable(url):
+              status, final, headers, html = get(url)
+              assert status == 200 and final == url, f'{url}: status {status}, final {final}'
+              assert robots.can_fetch('Googlebot', url), f'{url}: blocked by robots.txt'
+              page = Page()
+              page.feed(html)
+              assert page.canonicals == [url], f'{url}: canonical {page.canonicals}'
+              directives = page.robots + headers.get_all('X-Robots-Tag', [])
+              assert not any(re.search(r'\b(noindex|none)\b', item, re.I) for item in directives), f'{url}: indexing blocked by a robots directive'
+              return url
+          
+          _, _, _, robots_text = get(SITE + '/robots.txt')
+          robots = RobotFileParser()
+          robots.parse(robots_text.splitlines())
+          _, _, _, sitemap_text = get(SITE + '/sitemap.xml')
+          root = ET.fromstring(sitemap_text)
+          urls = [e.text for e in root.findall('.//{*}loc') if e.text]
+          articles = {u for u in urls if is_article(u)}
+          assert articles, 'No article URLs in the sitemap'
+          assert len(urls) == len(set(urls)), 'Duplicate sitemap URLs'
+          
+          _, _, _, archive_html = get(SITE + '/archives/')
+          archive = Page()
+          archive.feed(archive_html)
+          archive_articles = {urljoin(SITE + '/archives/', href.split('#')[0]) for href in archive.links}
+          archive_articles = {u for u in archive_articles if is_article(u)}
+          assert archive_articles, 'No article links found in the archive'
+          assert archive_articles <= articles, f'Published articles missing from sitemap: {sorted(archive_articles - articles)}'
+          
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              for url in pool.map(assert_indexable, sorted(articles)):
+                  print('PASS:', url)
+          print(f'PASS: {len(articles)} article URLs return 200, use self-canonical URLs, and permit Google indexing.')
+          print(f'PASS: all {len(archive_articles)} article links in the archive are included in the sitemap.')
+          PY
       - name: Measure live mobile performance
         if: always()
         run: |
