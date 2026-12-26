@@ -33,6 +33,11 @@ AI voiceover subscriptions are easier to compare when you know how much narratio
       <dt>Plan cost per final narrated minute</dt><dd id="vc-cost">Enter your monthly plan price.</dd>
     </dl>
   </div>
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <button id="vc-download" type="button" class="btn btn-outline-primary" hidden>Download budget estimate (.txt)</button>
+    <button id="vc-reset" type="button" class="btn btn-outline-secondary" hidden>Reset calculator</button>
+  </div>
+  <p id="vc-download-status" class="small mt-2 mb-0" role="status" hidden></p>
   <noscript><p>JavaScript is disabled. Use the formula and examples below to calculate your budget manually.</p></noscript>
   <p class="small mt-3 mb-0">Estimates only. Character counts are not necessarily provider credits. Check model-specific billing, taxes, commercial rights and plan limits before purchasing.</p>
 </section>

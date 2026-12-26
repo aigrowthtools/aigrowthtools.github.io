@@ -54,6 +54,22 @@ jobs:
               await page.locator('#vsc-text').fill('');
               await page.waitForFunction(() => document.getElementById('vsc-monthly').textContent === '0');
               console.log('PASS: local script counter, English and Hindi input.');
+              await page.locator('#vsc-text').fill('Private test script');
+              await page.locator('#vc-price').fill('22');
+              const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#vc-download').click()]);
+              assert.equal(download.suggestedFilename(), 'ai-voiceover-budget.txt');
+              const saved = await download.path();
+              const estimate = require('node:fs').readFileSync(saved, 'utf8');
+              assert.ok(estimate.includes('46,800'));
+              assert.ok(estimate.includes('Cost per final narrated minute: $0.4583'));
+              assert.ok(!estimate.includes('Private test script'), 'Private narration must not be exported');
+              await page.locator('#vc-videos').fill('');
+              assert.ok(await page.locator('#vc-download').isDisabled());
+              await page.locator('#vc-reset').click();
+              await page.waitForFunction(() => document.getElementById('vc-total').textContent === '46,800');
+              assert.equal(await page.locator('#vc-price').inputValue(), '');
+              assert.ok(!await page.locator('#vc-download').isDisabled());
+              console.log('PASS: local budget export, privacy, invalid values and reset.');
             } finally { await browser.close(); }
           })().catch(e => { console.error(e); process.exitCode=1; });
           JS

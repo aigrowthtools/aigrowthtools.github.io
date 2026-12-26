@@ -10,7 +10,19 @@
   function valid(input) {
     return input.value.trim() !== '' && Number.isFinite(input.valueAsNumber) && input.validity.valid;
   }
+  const download = get('download');
+  const reset = get('reset');
+  const status = get('download-status');
+  let estimate = null;
+  function showStatus(message) {
+    if (!status) return;
+    status.textContent = message;
+    status.hidden = !message;
+  }
   function update() {
+    estimate = null;
+    if (download) download.disabled = true;
+    showStatus('');
     const price = get('price');
     const error = get('error');
     const results = get('results');
@@ -29,8 +41,59 @@
     get('generated').textContent = number.format(generated);
     get('total').textContent = number.format(characters);
     get('cost').textContent = price.value.trim() === '' ? 'Enter your monthly plan price.' : money.format(price.valueAsNumber / final);
+    estimate = [
+      'AI Tool Growth - Monthly voiceover budget estimate',
+      '',
+      'Videos per month: ' + get('videos').value,
+      'Narrated minutes per video: ' + get('minutes').value,
+      'Spoken words per minute: ' + get('wpm').value,
+      'Characters per word (including spaces): ' + get('chars').value,
+      'Retake buffer: ' + get('buffer').value + '%',
+      'Monthly plan price: ' + (price.value.trim() === '' ? 'Not entered' : money.format(price.valueAsNumber)),
+      '',
+      'Final narrated minutes: ' + get('final').textContent,
+      'Estimated generated minutes: ' + get('generated').textContent,
+      'Estimated characters including retakes: ' + get('total').textContent,
+      'Cost per final narrated minute: ' + (price.value.trim() === '' ? 'Not calculated' : get('cost').textContent),
+      '',
+      'Planning estimates only. Actual provider credits, taxes and licensing may differ.',
+      'https://aitoolgrowth.com/posts/ai-voiceover-cost-calculator/'
+    ].join('\n');
+    if (download) download.disabled = false;
   }
   root.addEventListener('input', update);
+  if (download) {
+    download.hidden = false;
+    download.addEventListener('click', () => {
+      if (!estimate) return;
+      try {
+        const blob = new Blob([estimate], {type: 'text/plain;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = 'ai-voiceover-budget.txt';
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showStatus('Budget estimate prepared for download. No narration text included.');
+      } catch (error) {
+        showStatus('Download could not start. You can copy the results above.');
+      }
+    });
+  }
+  if (reset) {
+    reset.hidden = false;
+    reset.addEventListener('click', () => {
+      [...required, 'price'].forEach(id => {
+        const input = get(id);
+        input.value = input.defaultValue;
+        input.dispatchEvent(new Event('input', {bubbles: true}));
+      });
+      get('videos').focus();
+      showStatus('Calculator reset to example values.');
+    });
+  }
   update();
 }());
 
